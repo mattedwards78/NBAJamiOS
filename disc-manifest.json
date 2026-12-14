@@ -1,0 +1,13 @@
+{
+  "title": "NBA Jam",
+  "title_id": "4541094C",
+  "version": "0.0.0.2",
+  "discs": {
+    "1": {
+      "media_id": "72098D69",
+      "executables": {
+        "default.xex": "17515add563b8902f79e782c386da51d7f2717f456bd3e3c88bdcd4cc0648f6a"
+      }
+    }
+  }
+}

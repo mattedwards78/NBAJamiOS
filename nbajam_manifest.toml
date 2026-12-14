@@ -1,0 +1,22 @@
+template_dir = "templates"
+
+[project]
+name = "nbajam"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp (default.xex 0.0.0.2), found by their register save and restore
+# (std r13,152(r3) / ld r13,152(r7)), the same layout as NCAA 14; longjmp sits before setjmp.
+setjmp_address = 0x829B5950
+longjmp_address = 0x829B5630
+
+[entrypoint.functions]
+# Short wrappers that fall straight into a function other code also branches to. Codegen folded each
+# target into its wrapper, so the branches from elsewhere had nowhere to go. Split them.
+"0x8234BA18" = { size = 0x18 }
+"0x8234BA30" = { size = 0x68 }
+"0x8234C0F0" = { size = 0x40 }
+"0x8234C130" = { size = 0xD8 }
